@@ -1,0 +1,138 @@
+/* DompetKeluarga — warm cream, deep green, terracotta. System fonts only. */
+:root {
+  --bg: #FAF7F0;
+  --card: #FFFFFF;
+  --ink: #1E2A22;
+  --muted: #6B7280;
+  --line: #E3DCCB;
+  --green: #1E6B4A;
+  --green-soft: #E7F0EB;
+  --terra: #D96C3F;
+  --gold: #E9B44C;
+  --radius: 10px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px; line-height: 1.55;
+}
+a { color: var(--green); }
+h1, h2, .wordmark, .kpi-value {
+  font-family: Georgia, "Times New Roman", serif;
+}
+h1 { font-size: 30px; margin: 0 0 6px; line-height: 1.2; }
+h2 { font-size: 20px; margin: 0 0 10px; }
+.lede { color: #3F4A44; max-width: 70ch; margin: 0; }
+.muted { color: var(--muted); font-size: 14px; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+/* Header */
+.site-head { background: var(--card); border-bottom: 1px solid var(--line); }
+.head-inner {
+  max-width: 1080px; margin: 0 auto; padding: 16px 20px 8px;
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap;
+}
+.wordmark { font-size: 28px; font-weight: 700; color: var(--green); text-decoration: none; }
+.tagline { display: block; color: var(--muted); font-size: 14px; }
+.month-pick { font-size: 14px; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+#nav {
+  max-width: 1080px; margin: 0 auto; padding: 0 20px 12px;
+  display: flex; gap: 4px; flex-wrap: wrap;
+}
+#nav a {
+  padding: 7px 13px; border-radius: 999px; text-decoration: none;
+  color: var(--ink); font-size: 15px; border: 1px solid transparent;
+}
+#nav a:hover { border-color: var(--line); background: var(--bg); }
+#nav a.active { background: var(--green); color: #fff; }
+
+/* Main */
+main.wrap { padding-top: 24px; padding-bottom: 32px; }
+.hero { margin-bottom: 20px; }
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 20px 22px; margin-bottom: 20px;
+}
+.card-link { margin: 12px 0 0; }
+.grid2 { display: grid; grid-template-columns: 1.65fr 1fr; gap: 20px; align-items: start; }
+.grid2 .card { margin-bottom: 20px; }
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 20px; }
+.kpi {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 16px 18px;
+}
+.kpi-label { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.kpi-value { font-size: 26px; font-weight: 700; margin: 4px 0 2px; }
+.kpi-sub { font-size: 13px; color: var(--muted); }
+
+/* Tables */
+.tbl { width: 100%; border-collapse: collapse; font-size: 15px; }
+.tbl th, .tbl td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.tbl th { font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.tbl .num { text-align: right; white-space: nowrap; }
+.tbl tfoot td { border-bottom: none; background: var(--green-soft); }
+.tbl .in { color: var(--green); font-weight: 600; }
+.tbl .out { color: var(--terra); font-weight: 600; }
+.tbl tr.nextdue td { background: #FDF3EC; }
+.thbtn { background: none; border: none; padding: 0; font: inherit; color: inherit; cursor: pointer; text-transform: uppercase; letter-spacing: 0.06em; font-size: 12px; }
+
+/* Charts */
+.chart { width: 100%; height: auto; display: block; }
+.donut { width: 220px; max-width: 100%; height: auto; display: block; margin: 0 auto; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; margin-top: 8px; }
+.legend.col { flex-direction: column; gap: 4px; margin-top: 10px; }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+
+/* Horizontal bars */
+.hbars { display: flex; flex-direction: column; gap: 14px; }
+.hbar-head { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; margin-bottom: 4px; }
+.hbar-track { background: #EFEAE0; border-radius: 999px; height: 12px; overflow: hidden; }
+.hbar-track.slim { height: 9px; }
+.hbar-fill { height: 100%; border-radius: 999px; }
+.hbar-fill.over { background: var(--terra) !important; }
+.hbar-note { font-size: 13px; color: var(--muted); margin-top: 3px; }
+
+/* Forms */
+.formrow { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; margin: 8px 0; }
+.formrow label { font-size: 14px; color: #3F4A44; display: flex; flex-direction: column; gap: 4px; }
+input, select, button { font: inherit; font-size: 15px; }
+input[type="number"], input[type="text"], input[type="search"], input[type="date"], select {
+  padding: 8px 10px; border: 1px solid #C9C2B0; border-radius: 7px; background: #fff; color: var(--ink);
+}
+input.amt { width: 140px; text-align: right; }
+button {
+  background: var(--green); color: #fff; border: none; border-radius: 7px;
+  padding: 9px 16px; cursor: pointer;
+}
+button:hover { filter: brightness(1.08); }
+button.ghost { background: #fff; color: var(--green); border: 1px solid var(--green); }
+
+/* Accordions */
+.acc { border: 1px solid var(--line); border-radius: 8px; margin-bottom: 10px; overflow: hidden; }
+.acc-btn {
+  width: 100%; text-align: left; background: var(--card); color: var(--ink);
+  padding: 12px 14px; border: none; border-radius: 0; font-weight: 600;
+}
+.acc-btn:hover { background: var(--bg); }
+.acc-body { padding: 0 14px 12px; color: #3F4A44; }
+ul, ol { padding-left: 22px; }
+li { margin-bottom: 6px; }
+
+/* Footer */
+.site-foot { padding: 20px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+.site-foot p { margin: 4px 0; }
+
+/* Phone */
+@media (max-width: 760px) {
+  h1 { font-size: 24px; }
+  .grid2 { grid-template-columns: 1fr; }
+  .kpis { grid-template-columns: 1fr 1fr; }
+  #nav { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 10px; }
+  #nav a { flex: 0 0 auto; }
+  .tbl { display: block; overflow-x: auto; }
+  .kpi-value { font-size: 21px; }
+  .head-inner { padding-top: 12px; }
+  .formrow { flex-direction: column; align-items: stretch; }
+  .formrow label { width: 100%; }
+}
